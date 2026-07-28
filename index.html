@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Directory</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="container">
+        <header class="page-header">
+            <p class="eyebrow">Human Resources</p>
+            <h1>Employee Directory</h1>
+            <p class="subtitle">
+                Add, update, search, and manage employee records.
+            </p>
+        </header>
+
+        <section class="summary-grid">
+            <article class="summary-card">
+                <span>Total Employees</span>
+                <strong id="totalEmployees">0</strong>
+            </article>
+
+            <article class="summary-card">
+                <span>Active</span>
+                <strong id="activeEmployees">0</strong>
+            </article>
+
+            <article class="summary-card">
+                <span>Inactive</span>
+                <strong id="inactiveEmployees">0</strong>
+            </article>
+
+            <article class="summary-card">
+                <span>Departments</span>
+                <strong id="departmentCount">0</strong>
+            </article>
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h2>Add Employee</h2>
+                <p>Enter employee information below.</p>
+            </div>
+
+            <form id="employeeForm" class="employee-form">
+                <input type="hidden" id="employeeId">
+
+                <div class="form-group">
+                    <label for="firstName">First Name</label>
+                    <input id="firstName" type="text" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="lastName">Last Name</label>
+                    <input id="lastName" type="text" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input id="email" type="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="jobTitle">Job Title</label>
+                    <input id="jobTitle" type="text" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="department">Department</label>
+                    <select id="department" required>
+                        <option value="">Select department</option>
+                        <option value="Engineering">Engineering</option>
+                        <option value="Information Technology">Information Technology</option>
+                        <option value="Human Resources">Human Resources</option>
+                        <option value="Finance">Finance</option>
+                        <option value="Operations">Operations</option>
+                        <option value="Sales">Sales</option>
+                        <option value="Marketing">Marketing</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <select id="status" required>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="submitButton" class="primary-button">
+                        Add Employee
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancelEditButton"
+                        class="secondary-button hidden">
+                        Cancel Edit
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading directory-heading">
+                <div>
+                    <h2>Directory</h2>
+                    <p>Search and filter employee records.</p>
+                </div>
+
+                <button id="clearAllButton" class="danger-button" type="button">
+                    Clear All
+                </button>
+            </div>
+
+            <div class="filters">
+                <div class="form-group">
+                    <label for="searchInput">Search</label>
+                    <input
+                        id="searchInput"
+                        type="search"
+                        placeholder="Search name, email, or job title">
+                </div>
+
+                <div class="form-group">
+                    <label for="departmentFilter">Department</label>
+                    <select id="departmentFilter">
+                        <option value="All">All Departments</option>
+                        <option value="Engineering">Engineering</option>
+                        <option value="Information Technology">Information Technology</option>
+                        <option value="Human Resources">Human Resources</option>
+                        <option value="Finance">Finance</option>
+                        <option value="Operations">Operations</option>
+                        <option value="Sales">Sales</option>
+                        <option value="Marketing">Marketing</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="statusFilter">Status</label>
+                    <select id="statusFilter">
+                        <option value="All">All Statuses</option>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Employee</th>
+                            <th>Email</th>
+                            <th>Job Title</th>
+                            <th>Department</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="employeeTableBody"></tbody>
+                </table>
+
+                <p id="emptyState" class="empty-state">
+                    No employees found.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
